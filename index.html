@@ -1,116 +1,696 @@
 <!DOCTYPE html>
 	<html lang="es">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Mis mascotas a lo largo de mi vida</title>
-		<style>
-			* { box-sizing: border-box; }
-			body { font-family: arial, sans-serif; margin: 0; background-color: #ffffff; color: #1f2933; line-height: 1.5; }
-			header, footer { background-color: #2F9DB7; color: white; padding: 15px 20px;}
-			header { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-			header h1 { margin: 0; font-size: 1.85rem; }
-			nav { display: flex; gap: 10px; flex-wrap: wrap; } 
-			nav a { color: white; background-color: #AD11D4; padding: 6px 12px; text-decoration: none; border-radius: 6px; font-weight: bold;}
-			nav a:hover { opacity: 0.9; }
-			main { padding: 20px; max-width: 1200px; margin: 0 auto; }
-			section { margin-bottom: 36px; }
-			
-			/* Aquí iremos añadiendo nuestro CSS */
-			
-			/* Tarjetas de mascotas */
-			nav { display: flex; gap: 10px; }
-			header { display: flex; justify-content: space-between; align-items: center; }
-			.mascotas { display: flex; gap: 20px; flex-wrap: wrap; }
-			.mascota { background-color: #f4f7f8; border: 2px solid #2F9DB7; padding: 14px; flex: 1 1 250px; border-radius: 8px;}
-			.mascota h3 { margin-top: 0; color: #2F9DB7; }
-			
-			/* Galería de fotos */
-			.galeria-grid { display: flex; gap: 16px; flex-wrap: wrap; }
-			.foto-tarjeta { background-color: #f4f7f8; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; flex: 1 1 220px; margin: 0;}
-			.foto-hueco { background-color: #e2e8f0; color: #334155; height: 150px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; margin-bottom: 10px; font-size: 0.9rem; }
-			
-			/* Vídeos */
-			.videos-lista { display: flex; gap: 16px; flex-wrap: wrap; }
-			.video-tarjeta { background-color: #f4f7f8; border: 2px solid #2F9DB7; border-radius: 8px; padding: 14px; flex: 1 1 280px; }
-			.foto-tarjeta img { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 10px; }
-			footer { text-align: center; }
-			
-			/* Ajuste para TABLET (pantallas medianas) */
-			@media (max-width: 1024px) and (min-width: 769px) {
-				main { padding: 18px; }
-				.mascota { flex: 1 1 calc(50% - 20px);  }
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mis mascotas a lo largo de mi vida</title>
+	<style>
+		html {
+			scroll-behavior: smooth;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			background-color: #ffffff;
+			color: #1f2933;
+			line-height: 1.5;
+		}
+
+		header, footer {
+			background-color: #2F9DB7;
+			color: white;
+			padding: 16px 20px;
+		}
+
+		header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		header h1 {
+			margin: 0;
+			font-size: 1.85rem;
+		}
+
+		nav {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		nav a {
+			color: white;
+			background-color: #AD11D4;
+			padding: 8px 14px;
+			text-decoration: none;
+			border-radius: 6px;
+			font-weight: bold;
+		}
+
+		nav a:hover {
+			opacity: 0.9;
+		}
+
+		main {
+			padding: 20px;
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		.intro {
+			margin-bottom: 28px;
+		}
+
+		.ficha-mascota {
+			background-color: #f4f7f8;
+			border: 2px solid #2F9DB7;
+			border-radius: 10px;
+			padding: 18px;
+			margin-bottom: 32px;
+		}
+
+		.ficha-mascota h2 {
+			margin-top: 0;
+			color: #2F9DB7;
+			border-bottom: 2px solid #cbd5e1;
+			padding-bottom: 8px;
+		}
+
+		.ficha-mascota h3 {
+			margin-top: 20px;
+			margin-bottom: 10px;
+			color: #1f2933;
+		}
+
+		.galeria-mascota,
+		.videos-mascota {
+			display: flex;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.foto-tarjeta,
+		.video-tarjeta {
+			background-color: #ffffff;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+			padding: 12px;
+			flex: 1 1 240px;
+			margin: 0;
+		}
+
+		.foto-tarjeta img,
+		.video-tarjeta video {
+			display: inline-block;
+			width: 210px;
+			max-width: 100%;
+			height: auto;
+			vertical-align: top;
+			margin-right: 10px;
+			margin-bottom: 10px;
+			border-radius: 6px;
+		}
+
+		/* Ventana emergente cerrable solo con HTML y CSS */
+		.foto-emergente {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background-color: rgba(0, 0, 0, 0.88);
+			z-index: 9999;
+			padding: 20px;
+			overflow-y: auto;
+			text-align: center;
+		}
+
+		.foto-emergente:target {
+			display: block;
+		}
+
+		.foto-emergente-contenido {
+			max-width: 900px;
+			margin: 40px auto 20px auto;
+			background-color: #ffffff;
+			color: #1f2933;
+			padding: 16px;
+			border-radius: 10px;
+			border: 2px solid #2F9DB7;
+		}
+
+		.foto-emergente-contenido img {
+			display: block;
+			width: 100%;
+			height: auto;
+			margin: 0 auto 12px auto;
+			border-radius: 6px;
+		}
+
+		.cerrar-emergente {
+			display: inline-block;
+			background-color: #AD11D4;
+			color: #ffffff;
+			padding: 8px 16px;
+			border-radius: 6px;
+			font-weight: bold;
+			text-decoration: none;
+			margin-top: 8px;
+		}
+
+		.cerrar-emergente:hover {
+			opacity: 0.9;
+		}
+
+		.video-tarjeta p {
+			margin: 0;
+			font-size: 0.95rem;
+		}
+
+		.ir-arriba-fijo {
+			position: fixed;
+			right: 20px;
+			bottom: 20px;
+			background-color: #AD11D4;
+			color: #ffffff;
+			padding: 10px 14px;
+			border-radius: 8px;
+			font-weight: bold;
+			text-decoration: none;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+			z-index: 900;
+		}
+
+		.ir-arriba-fijo:hover {
+			opacity: 0.9;
+		}
+
+		footer {
+			text-align: center;
+		}
+
+		/* Ajuste para TABLET */
+		@media (max-width: 1024px) and (min-width: 769px) {
+			main {
+				padding: 18px;
 			}
 
-			/* Ajuste para MÓVIL (pantallas estrechas) */
-			@media (max-width: 768px) {
-				header { flex-direction: column; align-items: center; }
-				header h1 { width: 100%; text-align: center; font-size: 2rem; }
-				nav { width: 100%; justify-content: center; }
-				nav a { flex: 1 1 auto; text-align: center; }
-				main { padding: 14px; }
-				.mascota, .foto-tarjeta, .video-tarjeta { flex: 1 1 100%; }
+			nav {
+				justify-content: center;
 			}
-		</style>
-	</head>
-	<body>
-		<header>
-			<h1>Mis mascotas</h1>
-				<nav>
-					<a href="#etapas">Etapas</a>
-					<a href="#galeria">Galería</a>
-					<a href="#videos">Vídeos</a>
-				</nav>
-		</header>
-		<main>
-			<section id="etapas">
-				<h2>A lo largo de mi vida</h2>
-				<p>Aquí contaré las mascotas que me han acompañado.</p>
-				<div class="mascotas">
-					<article class="mascota">
-						<h3>Mascota 1</h3>
-						<p><strong>Animal:</strong> ... | <strong>Época:</strong> ...</p>
-						<p>Algún recuerdo especial con esta mascota</p>
-					</article>
-					<article class="mascota">
-						<h3>Mascota 2</h3>
-						<p><strong>Animal:</strong> ... | <strong>Época:</strong> ...</p>
-						<p>Otro recuerdo o anécdota</p>
-					</article>
-					<article class="mascota">
-						<h3>Mascota 3</h3>
-						<p><strong>Animal:</strong> ... | <strong>Época:</strong> ...</p>
-						<p>Un tercer recuerdo o momento importante</p>
-					</article>
+
+			nav a {
+				flex: 0 1 auto;
+			}
+
+			.foto-tarjeta,
+			.video-tarjeta {
+				flex: 1 1 calc(50% - 16px);
+			}
+		}
+
+		/* Ajuste para MÓVIL */
+		@media (max-width: 768px) {
+			header {
+				flex-direction: column;
+				align-items: center;
+			}
+
+			header h1 {
+				width: 100%;
+				text-align: center;
+				font-size: 2rem;
+			}
+
+			nav {
+				width: 100%;
+				max-width: 315px;
+				justify-content: center;
+				gap: 8px;
+			}
+
+			nav a {
+				flex: 0 1 auto;
+				text-align: center;
+				padding: 8px 12px;
+			}
+
+			main {
+				padding: 14px;
+			}
+
+			.ficha-mascota {
+				padding: 14px;
+			}
+
+			.foto-tarjeta,
+			.video-tarjeta {
+				flex: 1 1 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header id="inicio">
+		<h1>Mis mascotas</h1>
+		<nav>
+			<a href="#raton">Ratón</a>
+			<a href="#toni">Toni</a>
+			<a href="#chicho">Chicho</a>
+			<a href="#neo">Neo</a>
+			<a href="#peque">Peque</a>
+			<a href="#pataco">Pataco</a>
+			<a href="#juntos">Juntos</a>
+		</nav>
+	</header>
+
+	<main>
+		<p class="intro">Un espacio personal para recordar a cada mascota que ha formado parte de mi vida y los momentos que compartimos.</p>
+
+		<!-- RATÓN -->
+		<section id="raton" class="ficha-mascota">
+			<h2>Ratón</h2>
+			<p><strong>Época:</strong> ... | <strong>Historia:</strong> Mi primera mascota.</p>
+
+			<h3>Fotos de Ratón</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-raton-1">
+						<img src="fotos/01-RATÓN_2004.jpg" alt="Foto de Ratón en 2004">
+					</a>
+					<a class="miniatura-link" href="#foto-raton-2">
+						<img src="fotos/02-DIEGO Y RATÓN.jpg" alt="Diego y Ratón">
+					</a>
+					<figcaption>Pulsa una foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-raton-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/01-RATÓN_2004.jpg" alt="Foto de Ratón en 2004">
+					<p>Ratón en 2004</p>
+					<a class="cerrar-emergente" href="#raton">✕ Cerrar</a>
 				</div>
-			</section>
-			<section id="galeria">
-				<h2>Fotos</h2>
-				<p>Momentos en imágenes de cada etapa.</p>
-				<div class="galeria-grid">
-					<figure class="foto-tarjeta">
-						<img src="fotos/DSCF1067.jpg" alt="Neo">
-						<figcaption>Neo</figcaption>
-					</figure>
-					<figure class="foto-tarjeta">
-						<div class="foto-hueco">Aquí irá tu segunda foto (por ejemplo: <code>fotos/mascota2.jpg</code>)</div>
-						<figcaption>Pie de foto 2</figcaption>
-					</figure>
+			</div>
+
+			<div id="foto-raton-2" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/02-DIEGO Y RATÓN.jpg" alt="Diego y Ratón">
+					<p>Diego y Ratón</p>
+					<a class="cerrar-emergente" href="#raton">✕ Cerrar</a>
 				</div>
-			</section>
-			<section id="videos">
-				<h2>Vídeos</h2>
-				<p>Clips o recuerdos en movimiento.</p>
-				<div class="videos-lista">
-					<article class="video-tarjeta">
-						<h3>Recuerdo en vídeo 1</h3>
-						<p>Más adelante podemos insertar aquí un vídeo subido o un enlace.</p>
-					</article>
+			</div>
+		</section>
+
+		<!-- TONI -->
+		<section id="toni" class="ficha-mascota">
+			<h2>Toni</h2>
+			<p><strong>Época:</strong> ... | <strong>Historia:</strong> Aquí escribes lo que viviste con Toni.</p>
+
+			<h3>Fotos de Toni</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-toni-1">
+						<img src="fotos/03-TONY.jpg" alt="Foto de Toni">
+					</a>
+					<figcaption>Pulsa la foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-toni-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/03-TONY.jpg" alt="Foto de Toni">
+					<p>Recuerdo de Toni</p>
+					<a class="cerrar-emergente" href="#toni">✕ Cerrar</a>
 				</div>
-			</section>
-		</main>
-		<footer>
-			<p>Álbum personal de mascotas</p>
-		</footer>
-	</body>
-	</html>
+			</div>
+		</section>
+
+		<!-- CHICHO -->
+		<section id="chicho" class="ficha-mascota">
+			<h2>Chicho</h2>
+			<p><strong>Época:</strong> ... | <strong>Historia:</strong> Aquí escribes lo que viviste con Chicho.</p>
+
+			<h3>Fotos de Chicho</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-chicho-1">
+						<img src="fotos/04-CHICHO.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-2">
+						<img src="fotos/05-CHICHO_2006.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-3">
+						<img src="fotos/06-CHICHO_2006.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-4">
+						<img src="fotos/08-CHICHO_2007.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-5">
+						<img src="fotos/09-CHICHO_2007.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-6">
+						<img src="fotos/10-CHICHO_2007.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-7">
+						<img src="fotos/11-CHICHO_2007.jpg" alt="Foto de Chicho">
+					</a>
+					<a class="miniatura-link" href="#foto-chicho-8">
+						<img src="fotos/12-CHICHO_VERANO 2007.jpg" alt="Foto de Chicho">
+					</a>
+					<figcaption>Pulsa la foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-chicho-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/04-CHICHO.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-2" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/05-CHICHO_2006.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-3" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/06-CHICHO_2006.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-4" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/08-CHICHO_2007.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-5" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/09-CHICHO_2007.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-6" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/10-CHICHO_2007.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-7" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/11-CHICHO_2007.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-chicho-8" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/12-CHICHO_VERANO 2007.jpg" alt="Foto de Chicho">
+					<p>Recuerdo de Chicho</p>
+					<a class="cerrar-emergente" href="#chicho">✕ Cerrar</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- NEO -->
+		<section id="neo" class="ficha-mascota">
+			<h2>Neo</h2>
+			<p><strong>Época:</strong> ... | <strong>Historia:</strong> Aquí escribes lo que viviste con Neo.</p>
+
+			<h3>Fotos de Neo</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-neo-1">
+						<img src="fotos/13-NEO_2007.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-2">
+						<img src="fotos/14-NEO_VERANO 2007.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-3">
+						<img src="fotos/15-NEO.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-4">
+						<img src="fotos/16-DSCF0986.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-5">
+						<img src="fotos/17-DSCF1067.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-6">
+						<img src="fotos/18-DSCF1070.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-7">
+						<img src="fotos/19-DSCF1534.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-8">
+						<img src="fotos/20-DSCF1536.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-9">
+						<img src="fotos/21-DSCF1540.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-10">
+						<img src="fotos/22-DSCF1543.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-11">
+						<img src="fotos/23-DSCF1546.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-12">
+						<img src="fotos/24-Imagen001.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<a class="miniatura-link" href="#foto-neo-13">
+						<img src="fotos/25-Imagen005.jpg" alt="Neo subido entre las ramas del árbol">
+					</a>
+					<figcaption>Pulsa la foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-neo-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/13-NEO_2007.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-2" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/14-NEO_VERANO 2007.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-3" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/15-NEO.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-4" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/16-DSCF0986.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-5" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/17-DSCF1067.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-6" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/18-DSCF1070.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-7" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/19-DSCF1534.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-8" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/20-DSCF1536.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-9" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/21-DSCF1540.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-10" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/22-DSCF1543.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-11" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/23-DSCF1546.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-12" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/24-Imagen001.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+			<div id="foto-neo-13" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/25-Imagen005.jpg" alt="Neo subido entre las ramas del árbol">
+					<p>Neo trepando entre las ramas</p>
+					<a class="cerrar-emergente" href="#neo">✕ Cerrar</a>
+				</div>
+			</div>
+
+			<h3>Vídeos de Neo</h3>
+			<div class="videos-mascota">
+				<div class="video-tarjeta">
+					<video controls preload="metadata">
+						<source src="videos/neo/neo-video1.mp4" type="video/mp4">
+						Tu navegador no soporta la reproducción de vídeo.
+					</video>
+					<p>Recuerdo en vídeo de Neo</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- PEQUE -->
+		<section id="peque" class="ficha-mascota">
+			<h2>Peque</h2>
+			<p><strong>Época:</strong> ... | <strong>Historia:</strong> Aquí escribes lo que viviste con Peque.</p>
+
+			<h3>Fotos de Peque</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-peque-1">
+						<img src="fotos/peque/peque-1.jpg" alt="Foto de Peque">
+					</a>
+					<figcaption>Pulsa la foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-peque-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/peque/peque-1.jpg" alt="Foto de Peque">
+					<p>Recuerdo de Peque</p>
+					<a class="cerrar-emergente" href="#peque">✕ Cerrar</a>
+				</div>
+			</div>
+
+			<h3>Vídeos de Peque</h3>
+			<div class="videos-mascota">
+				<div class="video-tarjeta">
+					<video controls preload="metadata">
+						<source src="videos/peque/peque-video1.mp4" type="video/mp4">
+						Tu navegador no soporta la reproducción de vídeo.
+					</video>
+					<p>Recuerdo en vídeo de Peque</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- PATACO -->
+		<section id="pataco" class="ficha-mascota">
+			<h2>Pataco</h2>
+			<p><strong>Época:</strong> ... | <strong>Historia:</strong> Aquí escribes lo que viviste con Pataco.</p>
+
+			<h3>Fotos de Pataco</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-pataco-1">
+						<img src="fotos/pataco/pataco-1.jpg" alt="Foto de Pataco">
+					</a>
+					<figcaption>Pulsa la foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-pataco-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/pataco/pataco-1.jpg" alt="Foto de Pataco">
+					<p>Recuerdo de Pataco</p>
+					<a class="cerrar-emergente" href="#pataco">✕ Cerrar</a>
+				</div>
+			</div>
+
+			<h3>Vídeos de Pataco</h3>
+			<div class="videos-mascota">
+				<div class="video-tarjeta">
+					<video controls preload="metadata">
+						<source src="videos/pataco/pataco-video1.mp4" type="video/mp4">
+						Tu navegador no soporta la reproducción de vídeo.
+					</video>
+					<p>Recuerdo en vídeo de Pataco</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- JUNTOS -->
+		<section id="juntos" class="ficha-mascota">
+			<h2>Momentos juntos</h2>
+			<p>Fotos y vídeos donde coinciden varios de ellos.</p>
+
+			<h3>Fotos juntos</h3>
+			<div class="galeria-mascota">
+				<figure class="foto-tarjeta">
+					<a class="miniatura-link" href="#foto-juntos-1">
+						<img src="fotos/juntos/juntos-1.jpg" alt="Varios de ellos juntos">
+					</a>
+					<figcaption>Pulsa la foto para abrirla en ventana emergente</figcaption>
+				</figure>
+			</div>
+
+			<div id="foto-juntos-1" class="foto-emergente">
+				<div class="foto-emergente-contenido">
+					<img src="fotos/juntos/juntos-1.jpg" alt="Varios de ellos juntos">
+					<p>Compartiendo un momento juntos</p>
+					<a class="cerrar-emergente" href="#juntos">✕ Cerrar</a>
+				</div>
+			</div>
+
+			<h3>Vídeos juntos</h3>
+			<div class="videos-mascota">
+				<div class="video-tarjeta">
+					<video controls preload="metadata">
+						<source src="videos/juntos/juntos-video1.mp4" type="video/mp4">
+						Tu navegador no soporta la reproducción de vídeo.
+					</video>
+					<p>Vídeo en grupo</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<a class="ir-arriba-fijo" href="#inicio" aria-label="Volver arriba">↑ Arriba</a>
+
+	<footer>
+		<p>Álbum personal de mascotas</p>
+	</footer>
+</body>
+</html>
